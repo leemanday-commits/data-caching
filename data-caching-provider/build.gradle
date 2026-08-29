@@ -1,0 +1,8 @@
+dependencies {
+    implementation project(':data-caching-contract')
+    implementation "com.fasterxml.jackson.core:jackson-core:${jacksonVersion}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    implementation 'org.springframework:spring-context:6.2.9'
+    implementation 'org.slf4j:slf4j-api:2.0.17'
+    testImplementation "org.mockito:mockito-core:${mockito_version}"
+}

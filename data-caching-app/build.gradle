@@ -1,0 +1,39 @@
+plugins {
+    id('org.springframework.boot')
+}
+apply plugin: 'org.springframework.boot'
+
+dependencies {
+    implementation project(':data-caching-contract')
+    implementation project(':data-caching-provider')
+    implementation "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-starter-validation:${springBootVersion}"
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.15'
+    implementation 'io.swagger.core.v3:swagger-annotations:2.2.43'
+}
+
+bootRun {
+    if (project.hasProperty('jvmArgs')) {
+        setJvmArgs(project.jvmArgs.split() as List)
+    }
+}
+
+jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.80
+            }
+        }
+        rule {
+            limit {
+                counter = 'BRANCH'
+                value = 'COVEREDRATIO'
+                minimum = 0.60
+            }
+        }
+    }
+}
